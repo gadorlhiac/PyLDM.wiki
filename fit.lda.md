@@ -17,7 +17,13 @@ Updates parameters corresponding to regularization, and fitting routines.  Taus 
 Constructs the matrix of exponential decays.  If all IRF parameters are set to 0, the decays are constructed without IRF convolution.  Otherwise the IRF parameters are used with the explicit analytical expression for the convolution, not using a convolution routine.
 
 # _L2()
-Runs Tikhonov regularization for each alpha independently.  The resultant LDMs are stored in a 3D array self.x_opts.  An augmented decay matrix is constructed using the alpha value and regularization matrix L.  The resultant ordinary least squares problem is solved by using the SVD of the augmented matrix.  The Hat or Projection matrix is also calculated by means of an SVD and is used in the calculation of the GCV parameter at each alpha value.  Both the GCVs and Cps are calculated for each alpha and are stored in a 1D array (if simfit is true).  If simfit is false they are stored in a 2D array whose dimensions are the [len(wls), len(alphas)].  The GCVs and Cps arrays are returned by the function.
+Runs Tikhonov regularization for each alpha independently.  The resultant LDMs are stored in a 3D array self.x_opts.  The Tikhonov regularized solution at a particular alpha value is found using the _solve_L2(alpha) routine.  The Hat or Projection matrix, along with a similar S matrix for the Cp statistic are also calculated by means of an SVD, through the routine _calc_H_and_S(). These matrices are used in the calculation of the GCV and Cp parameter at each alpha value.  Both the GCVs and Cps are are stored in a 1D array (if simfit is true).  If simfit is false they are stored in a 2D array whose dimensions are the [len(wls), len(alphas)].  The GCVs and Cps arrays are returned by the function.
+
+# _solve_L2(alpha)
+An augmented decay matrix is constructed using the alpha value and regularization matrix L.  The resultant ordinary least squares problem is solved by using the SVD of the augmented matrix.  As described in the paper.
+
+# _calc_H_and_S(alpha)
+Calculates and returns the H and S matrices used for the GCV and Cp statistics respectively.  The SVD of (D^T)D + alpha*(L^T)L is used for the construction of these matrices.
 
 # _calc_GCV(alpha, H)
 Using the hat matrix H, alpha value, and the routine _calc_res(), calculates and returns the GCV value.  This is either a single value if simfit is true or an array of values corresponding to each wavelength if simfit is false.
