@@ -11,3 +11,4 @@ Plots the *entire* data set as a filled contour plot using a symlog plot for the
 Updates the bounds for the working dataset such that the lower and upper bound wavelength *indices* are wl_lb and wl_ub.  The corresponding upper and lower bound time indices are t0 and t.
 
 # updateIRF(order, fwhm, munot, lamnot)
+Updates the IRF parameters, with order corresponding to chirp order, fwhm being full-width half-max, munot being the middle of the IRF dominated window in the time domain, and lamnot being the middle of IRF dominated window in the wavelength domain.
