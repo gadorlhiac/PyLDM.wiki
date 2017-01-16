@@ -5,10 +5,10 @@
   * README.md
   * setup.py
   * SynthData.ipynb
-  * pylda
+  * pyldm
     * \_\_init\_\_.py
     * main.py
-    * pylda.py
+    * pyldm.py
     * fit
       * \_\_init\_\_.py
       * data.py
@@ -22,6 +22,7 @@
       * fulldata_noise10.csv
       * hettaus.csv
       * hettaus_noise10.csv
+      * test_mat.csv
     * test_data.py
     * test_svd_ga.py
 
