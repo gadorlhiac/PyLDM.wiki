@@ -20,7 +20,10 @@ This is the objective function for the global analysis minimization.  It calcula
 This runs the minimization routine (minimize) from scipy, using x0 as the initial guesses, _min as the objective function, and B as the bounds (list of tuples).  Y, T, and alpha are passed as additional arguments to the _min routine.
 
 # Global(wLSVs, x0, B, alpha)
-Runs the global analysis using _GA.  wLSVs can be None or a list of integers.  If None, all the wLSVs will be used in the global analysis.  If the list contains 1 integer n, the first n wLSVs corresponding to the largest singular values will be used.  If the list contains multiple integers, those specific wLSVs will be used.  The results of the fitting are then plotted using _plot_res(), and the calculated lifetimes are returned.
+Runs the global analysis using _GA.  wLSVs is a string containing indices for which wLSVs to use in the fitting.  It is parsed by _get_wLSVs_for_fit().  The results of the fitting are then plotted using _plot_res(), and the calculated lifetimes are returned.
+
+# _get_wLSVs_for_fit(wLSV_indices)
+wLSVs can be None or a string of integers.  If None, all the wLSVs will be used in the global analysis.  If the string contains 1 integer n, the first n wLSVs corresponding to the largest singular values will be used.  If the list contains multiple integers, those specific wLSVs will be used.  The list of indices and the wLSVs for fitting are both returned.
 
 # _plot_res(wLSV_fit, wLSVs, taus, DAS, SpecFit, T)
 Plots a two subplot graph with matplotlib.  The left subplot contains the calculated DAS, and the right subplot contains a comparison of the wLSVs and their fits.
