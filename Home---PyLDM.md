@@ -1,3 +1,6 @@
+# This Wiki:
+The pages contained in this wiki provide brief documentation for the usage of routines contained in the package.  For a tutorial on using the GUI please refer to the included Manual.pdf .
+
 # Repository Structure
 * PyLDM
   * LICENSE.txt
